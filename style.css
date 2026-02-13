@@ -1,0 +1,257 @@
+/* General Styles */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.screen {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    padding: 40px;
+    text-align: center;
+    max-width: 600px;
+    width: 90%;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Welcome Screen */
+#welcome-screen h1 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: #4a5568;
+}
+
+#welcome-screen p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    color: #718096;
+}
+
+#start-btn {
+    background: linear-gradient(45deg, #48bb78, #38a169);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(72, 187, 120, 0.3);
+}
+
+#start-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(72, 187, 120, 0.4);
+}
+
+/* Quiz Screen */
+#question-container {
+    margin-bottom: 30px;
+}
+
+#question {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    color: #2d3748;
+    animation: slideIn 0.5s ease-in-out;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+#options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.option-btn {
+    background: #edf2f7;
+    border: 2px solid #e2e8f0;
+    padding: 15px;
+    font-size: 1em;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #4a5568;
+}
+
+.option-btn:hover {
+    background: #e2e8f0;
+    transform: scale(1.05);
+}
+
+.option-btn.selected {
+    background: #bee3f8;
+    border-color: #3182ce;
+}
+
+.option-btn.correct {
+    background: #c6f6d5;
+    border-color: #38a169;
+}
+
+.option-btn.incorrect {
+    background: #fed7d7;
+    border-color: #e53e3e;
+}
+
+#next-btn {
+    background: linear-gradient(45deg, #4299e1, #3182ce);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1.1em;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(66, 153, 225, 0.3);
+}
+
+#next-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(66, 153, 225, 0.4);
+}
+
+/* Result Screen */
+#result-screen h1 {
+    color: #2d3748;
+    margin-bottom: 20px;
+}
+
+#score-display {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    color: #38a169;
+}
+
+#name-input {
+    padding: 10px;
+    font-size: 1em;
+    border: 2px solid #e2e8f0;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    width: 100%;
+    max-width: 300px;
+}
+
+#save-btn, #restart-btn {
+    background: linear-gradient(45deg, #48bb78, #38a169);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1.1em;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 5px;
+    box-shadow: 0 4px 15px rgba(72, 187, 120, 0.3);
+}
+
+#save-btn:hover, #restart-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(72, 187, 120, 0.4);
+}
+
+#restart-btn {
+    background: linear-gradient(45deg, #ed8936, #dd6b20);
+}
+
+#restart-btn:hover {
+    box-shadow: 0 6px 20px rgba(237, 137, 54, 0.4);
+}
+
+/* Auth Screen */
+#auth-screen h1 {
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    color: #4a5568;
+}
+
+#signup-form, #login-form {
+    margin-bottom: 20px;
+}
+
+#signup-form input, #login-form input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1em;
+    transition: border-color 0.3s ease;
+}
+
+#signup-form input:focus, #login-form input:focus {
+    outline: none;
+    border-color: #4299e1;
+}
+
+#signup-form button, #login-form button {
+    background: linear-gradient(45deg, #48bb78, #38a169);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1.1em;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(72, 187, 120, 0.3);
+    width: 100%;
+}
+
+#signup-form button:hover, #login-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(72, 187, 120, 0.4);
+}
+
+#auth-message {
+    margin-top: 20px;
+    font-size: 1em;
+    text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .screen {
+        padding: 20px;
+    }
+
+    #options {
+        grid-template-columns: 1fr;
+    }
+
+    #welcome-screen h1 {
+        font-size: 2em;
+    }
+
+    #question {
+        font-size: 1.3em;
+    }
+
+    #auth-screen h1 {
+        font-size: 2em;
+    }
+}

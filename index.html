@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="auth-screen" class="screen">
+        <h1>Sign Up / Login</h1>
+        <form id="signup-form">
+            <input type="email" id="signup-email" placeholder="Email" required>
+            <input type="password" id="signup-password" placeholder="Password" required>
+            <button type="submit">Sign Up</button>
+        </form>
+        <form id="login-form">
+            <input type="email" id="login-email" placeholder="Email" required>
+            <input type="password" id="login-password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+        <p id="auth-message"></p>
+    </div>
+    <div id="welcome-screen" class="screen hidden">
+        <h1>Welcome to the Quiz App</h1>
+        <p>Answer 10 questions and see your score!</p>
+        <button id="start-btn">Start Quiz</button>
+    </div>
+    <div id="quiz-screen" class="screen hidden">
+        <div id="question-container">
+            <h2 id="question">Question</h2>
+            <div id="options">
+                <button class="option-btn" data-option="A"></button>
+                <button class="option-btn" data-option="B"></button>
+                <button class="option-btn" data-option="C"></button>
+                <button class="option-btn" data-option="D"></button>
+            </div>
+        </div>
+        <button id="next-btn" class="hidden">Next</button>
+    </div>
+    <div id="result-screen" class="screen hidden">
+        <h1>Quiz Complete!</h1>
+        <p id="score-display">Your Score: </p>
+        <input type="text" id="name-input" placeholder="Enter your name">
+        <button id="save-btn">Save Score</button>
+        <button id="restart-btn">Restart Quiz</button>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script defer src="app.js"></script>
+</body>
+</html>
